@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Quiz - Spreadsheet Program</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT BUSINESS CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>SPREADSHEET PROGRAM</h2>
+    <p>Chumphon Vocational College — General Relations Department<br>Spreadsheet Program (21910-2005)</p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Quiz</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">Spreadsheet Program (21910-2005)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>SPREADSHEET PROGRAM - BASIC LEVEL</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>General Relations Department</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 60:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="Spreadsheet Program" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="21910-2005" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="692191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 1/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Tue 11:00-12:00 & Wed 13:00-15:00 (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" placeholder="Enter Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Quiz</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT BUSINESS ENGLISH ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">EC</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">Information Technology Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">SPREADSHEET<br>PROGRAM</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">BASIC QUIZ RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 1/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>Quiz Basic Level</strong> for
+            <strong>Spreadsheet Program (21910-2005)</strong>, assessing knowledge of online business models, e-commerce platforms,
+            digital payments, order fulfillment, digital marketing, customer service, cybersecurity, privacy, and online business operations.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">QUIZ SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED QUIZ GRADE</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 2.5</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> Spreadsheet Program<br>
+                <strong>Course Code:</strong> 21910-2005<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · Spreadsheet Program</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">SPREADSHEETS · FORMULAS · DATA ANALYSIS · AUTOMATION</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the quiz again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — General Relations Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=3600;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {
+        "type": "section",
+        "title": "Topic 1: Spreadsheet Basics",
+        "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": [
+            "A spreadsheet is a digital worksheet made of rows and columns. It helps users enter information, organize lists, and do simple calculations."
+        ]
+    },
+    {
+        "q": "1. What is a spreadsheet program mainly used for?",
+        "o": [
+            "Playing music",
+            "Organizing data and doing calculations",
+            "Editing videos",
+            "Browsing the internet"
+        ],
+        "c": 1
+    },
+    {
+        "q": "2. Which program is commonly used for spreadsheets?",
+        "o": [
+            "Microsoft Excel",
+            "Microsoft Paint",
+            "VLC Media Player",
+            "Notepad"
+        ],
+        "c": 0
+    },
+    {
+        "q": "3. What is a cell in a spreadsheet?",
+        "o": [
+            "A whole computer",
+            "The meeting point of a row and column",
+            "A printer setting",
+            "A file folder"
+        ],
+        "c": 1
+    },
+    {
+        "q": "4. Which symbol usually starts a formula?",
+        "o": [
+            "+",
+            "=",
+            "#",
+            "@"
+        ],
+        "c": 1
+    },
+    {
+        "q": "5. What is a workbook?",
+        "o": [
+            "A spreadsheet file that can contain worksheets",
+            "One single number",
+            "A picture file",
+            "A computer keyboard"
+        ],
+        "c": 0
+    },
+    {
+        "q": "6. In cell B4, what does B represent?",
+        "o": [
+            "Row 4",
+            "Column B",
+            "Workbook B",
+            "Four worksheets"
+        ],
+        "c": 1
+    },
+    {
+        "type": "section",
+        "title": "Topic 2: Cells, Rows, Columns, and Worksheets",
+        "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": [
+            "A cell is where a row and a column meet. Columns use letters, rows use numbers, and a workbook can contain several worksheets."
+        ]
+    },
+    {
+        "q": "7. In cell B4, what does 4 represent?",
+        "o": [
+            "Column 4",
+            "Page 4",
+            "Row 4",
+            "Four formulas"
+        ],
+        "c": 2
+    },
+    {
+        "q": "8. What is a row in a spreadsheet?",
+        "o": [
+            "A horizontal line of cells",
+            "A vertical line of cells",
+            "A chart",
+            "A formula"
+        ],
+        "c": 0
+    },
+    {
+        "q": "9. What is a column in a spreadsheet?",
+        "o": [
+            "A horizontal line of cells",
+            "A vertical line of cells",
+            "A workbook name",
+            "A saved file"
+        ],
+        "c": 1
+    },
+    {
+        "q": "10. Which is a valid cell reference?",
+        "o": [
+            "3B",
+            "B3",
+            "BB",
+            "RowB"
+        ],
+        "c": 1
+    },
+    {
+        "q": "11. What does the SUM function do?",
+        "o": [
+            "Adds numbers",
+            "Changes font size",
+            "Sorts pictures",
+            "Deletes a worksheet"
+        ],
+        "c": 0
+    },
+    {
+        "q": "12. Which formula adds the values in cells A1 and A2?",
+        "o": [
+            "A1+A2",
+            "=A1+A2",
+            "ADD A1 A2",
+            "SUM A1 A2"
+        ],
+        "c": 1
+    },
+    {
+        "type": "section",
+        "title": "Topic 3: Simple Formulas and Functions",
+        "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": [
+            "Formulas usually begin with an equal sign. Basic functions such as SUM and AVERAGE help calculate totals and averages."
+        ]
+    },
+    {
+        "q": "13. What does AVERAGE calculate?",
+        "o": [
+            "The largest value",
+            "The smallest value",
+            "The mean of numbers",
+            "The number of worksheets"
+        ],
+        "c": 2
+    },
+    {
+        "q": "14. Which function finds the largest number in a range?",
+        "o": [
+            "MIN",
+            "MAX",
+            "COUNT",
+            "SUM"
+        ],
+        "c": 1
+    },
+    {
+        "q": "15. Which function counts cells containing numbers?",
+        "o": [
+            "COUNT",
+            "AVERAGE",
+            "MAX",
+            "LEFT"
+        ],
+        "c": 0
+    },
+    {
+        "q": "16. What does the AutoFill handle help you do?",
+        "o": [
+            "Extend a series or copy a formula",
+            "Turn off the computer",
+            "Print a photo",
+            "Delete all files"
+        ],
+        "c": 0
+    },
+    {
+        "q": "17. What is the purpose of bold formatting?",
+        "o": [
+            "Make text thicker and stand out",
+            "Add a new worksheet",
+            "Calculate a total",
+            "Sort data"
+        ],
+        "c": 0
+    },
+    {
+        "q": "18. Which tool changes the background color of a cell?",
+        "o": [
+            "Fill Color",
+            "Spell Check",
+            "Find",
+            "Zoom"
+        ],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 4: Formatting and Charts",
+        "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": [
+            "Formatting makes spreadsheet information easier to read. Charts turn numbers into a visual display, such as a bar chart or pie chart."
+        ]
+    },
+    {
+        "q": "19. Why might you format a cell as currency?",
+        "o": [
+            "To display money values clearly",
+            "To create a password",
+            "To remove a row",
+            "To open a website"
+        ],
+        "c": 0
+    },
+    {
+        "q": "20. Which chart is often useful for comparing categories?",
+        "o": [
+            "Bar chart",
+            "Text box",
+            "Worksheet tab",
+            "Formula bar"
+        ],
+        "c": 0
+    },
+    {
+        "q": "21. What does a pie chart usually show?",
+        "o": [
+            "Parts of a whole",
+            "Only dates in a list",
+            "The worksheet name",
+            "A formula error"
+        ],
+        "c": 0
+    },
+    {
+        "q": "22. What does sorting data do?",
+        "o": [
+            "Arranges data in a chosen order",
+            "Deletes all numbers",
+            "Changes a cell into a picture",
+            "Closes the program"
+        ],
+        "c": 0
+    },
+    {
+        "q": "23. What does a filter help you do?",
+        "o": [
+            "Show records that meet conditions",
+            "Change the computer volume",
+            "Create a new folder",
+            "Add a border only"
+        ],
+        "c": 0
+    },
+    {
+        "q": "24. Which order is ascending for numbers?",
+        "o": [
+            "9, 5, 1",
+            "3, 1, 2",
+            "1, 2, 3",
+            "8, 2, 4"
+        ],
+        "c": 2
+    },
+    {
+        "type": "section",
+        "title": "Topic 5: Sorting, Saving, and Spreadsheet Tools",
+        "image": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": [
+            "Sorting arranges information in an order. Saving keeps your work for later, and filters help show only the information you need."
+        ]
+    },
+    {
+        "q": "25. Why should you save your spreadsheet?",
+        "o": [
+            "To keep your work for later",
+            "To make the screen brighter",
+            "To delete formulas",
+            "To close the keyboard"
+        ],
+        "c": 0
+    },
+    {
+        "q": "26. Which keyboard shortcut commonly saves a file on Windows?",
+        "o": [
+            "Ctrl + S",
+            "Ctrl + P",
+            "Ctrl + Z",
+            "Ctrl + X"
+        ],
+        "c": 0
+    },
+    {
+        "q": "27. What does Undo usually do?",
+        "o": [
+            "Reverses the last action",
+            "Saves the file",
+            "Adds a chart",
+            "Sorts a column"
+        ],
+        "c": 0
+    },
+    {
+        "q": "28. What does the formula bar show?",
+        "o": [
+            "The contents or formula of the selected cell",
+            "The computer battery only",
+            "The worksheet color",
+            "The file size only"
+        ],
+        "c": 0
+    },
+    {
+        "q": "29. What is a worksheet tab used for?",
+        "o": [
+            "Switching between worksheets",
+            "Changing the monitor",
+            "Opening the calculator only",
+            "Formatting every cell automatically"
+        ],
+        "c": 0
+    },
+    {
+        "q": "30. What should you do before closing an edited file?",
+        "o": [
+            "Save your changes",
+            "Delete the workbook",
+            "Remove all formulas",
+            "Turn off the monitor"
+        ],
+        "c": 0
+    }
+,
+    {
+        "type": "section",
+        "title": "Topic 6: Entering and Editing Data",
+        "image": "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": ["Basic questions about entering and editing data."]
+    },
+    {
+        "q": "31. What can you enter into a spreadsheet cell?",
+        "o": ["Text, numbers, or formulas", "Only photographs", "Only music", "Only web links"],
+        "c": 0
+    },
+    {
+        "q": "32. Which key can help correct text while typing?",
+        "o": ["Backspace", "Caps Lock only", "Print Screen", "Esc always"],
+        "c": 0
+    },
+    {
+        "q": "33. What does the Delete key commonly do to selected cell contents?",
+        "o": ["Removes the contents", "Turns off the computer", "Adds a new worksheet", "Prints the sheet"],
+        "c": 0
+    },
+    {
+        "q": "34. What is the quickest way to select a cell?",
+        "o": ["Click the cell", "Close the workbook", "Open a browser", "Turn off the monitor"],
+        "c": 0
+    },
+    {
+        "q": "35. What happens when you type in a selected cell and press Enter?",
+        "o": ["The entry is accepted and selection usually moves down", "The workbook is deleted", "The computer restarts", "The worksheet is printed"],
+        "c": 0
+    },
+    {
+        "q": "36. Which is an example of text data?",
+        "o": ["Student Name", "250", "=A1+B1", "12.5"],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 7: Basic Formulas and Functions",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": ["Basic questions about basic formulas and functions."]
+    },
+    {
+        "q": "37. What does the formula =2+3 calculate?",
+        "o": ["5", "23", "6", "1"],
+        "c": 0
+    },
+    {
+        "q": "38. Which function is used to add numbers in a range?",
+        "o": ["SUM", "MINUS", "COLOR", "TEXTSIZE"],
+        "c": 0
+    },
+    {
+        "q": "39. Which formula adds the values in cells A1 and A2?",
+        "o": ["=A1+A2", "A1 plus A2", "+A1:A2=", "A1-A2"],
+        "c": 0
+    },
+    {
+        "q": "40. What does the AVERAGE function find?",
+        "o": ["The mean of numbers", "The largest file", "The worksheet name", "The number of columns only"],
+        "c": 0
+    },
+    {
+        "q": "41. Which function finds the largest value in a range?",
+        "o": ["MAX", "MIN", "SUM", "COUNT"],
+        "c": 0
+    },
+    {
+        "q": "42. Which character is used in a cell range such as A1:A5?",
+        "o": [":", "@", "#", "&"],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 8: Formatting Cells",
+        "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": ["Basic questions about formatting cells."]
+    },
+    {
+        "q": "43. What does bold formatting do?",
+        "o": ["Makes text appear thicker", "Deletes the text", "Adds numbers automatically", "Closes the file"],
+        "c": 0
+    },
+    {
+        "q": "44. Which tool changes the background color of a cell?",
+        "o": ["Fill color", "Spell check", "Zoom", "Save As"],
+        "c": 0
+    },
+    {
+        "q": "45. Why might you format numbers as currency?",
+        "o": ["To show money values clearly", "To hide all values", "To rename columns", "To insert a video"],
+        "c": 0
+    },
+    {
+        "q": "46. What does text alignment change?",
+        "o": ["The position of text within a cell", "The formula result", "The workbook location", "The number of worksheets"],
+        "c": 0
+    },
+    {
+        "q": "47. Which formatting can make a heading stand out?",
+        "o": ["Bold text", "Deleting the row", "Closing the workbook", "Turning off gridlines only"],
+        "c": 0
+    },
+    {
+        "q": "48. What can you do to make a column heading easier to read?",
+        "o": ["Adjust the column width", "Delete the worksheet", "Remove the heading", "Turn off the computer"],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 9: Charts, Sorting, and Filtering",
+        "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": ["Basic questions about charts, sorting, and filtering."]
+    },
+    {
+        "q": "49. What is a chart used for?",
+        "o": ["Showing data visually", "Deleting formulas", "Saving passwords", "Changing the keyboard"],
+        "c": 0
+    },
+    {
+        "q": "50. Which chart is often useful for comparing categories?",
+        "o": ["Bar chart", "Audio chart", "Folder chart", "Keyboard chart"],
+        "c": 0
+    },
+    {
+        "q": "51. What does sorting data do?",
+        "o": ["Arranges data in an order", "Deletes all data", "Changes the computer screen", "Creates a new file automatically"],
+        "c": 0
+    },
+    {
+        "q": "52. What does filtering data help you do?",
+        "o": ["Show rows that meet chosen conditions", "Change every number to zero", "Print only pictures", "Close the program"],
+        "c": 0
+    },
+    {
+        "q": "53. Which order places numbers from smallest to largest?",
+        "o": ["Ascending", "Descending", "Random", "Hidden"],
+        "c": 0
+    },
+    {
+        "q": "54. Before making a chart, what should you usually select?",
+        "o": ["The data to include", "The desktop wallpaper", "The printer cable", "The computer clock"],
+        "c": 0
+    },
+    {
+        "type": "section",
+        "title": "Topic 10: Saving, Printing, and Workbook Safety",
+        "image": "https://images.unsplash.com/photo-1518186233392-c232efbf2373?auto=format&fit=crop&w=1000&q=80",
+        "paragraphs": ["Basic questions about saving, printing, and workbook safety."]
+    },
+    {
+        "q": "55. Which command saves a file with a new name or location?",
+        "o": ["Save As", "Undo", "Sort", "Filter"],
+        "c": 0
+    },
+    {
+        "q": "56. What is a print preview for?",
+        "o": ["Checking how a page may look before printing", "Changing the password", "Adding a formula", "Deleting a workbook"],
+        "c": 0
+    },
+    {
+        "q": "57. Why should you save your work regularly?",
+        "o": ["To avoid losing changes", "To make the screen brighter", "To increase the number of rows", "To remove all data"],
+        "c": 0
+    },
+    {
+        "q": "58. Which shortcut commonly saves a workbook on Windows?",
+        "o": ["Ctrl + S", "Ctrl + P", "Ctrl + Z", "Ctrl + X"],
+        "c": 0
+    },
+    {
+        "q": "59. What should you check before printing a large worksheet?",
+        "o": ["Print layout and page range", "The desktop wallpaper", "The speaker volume", "The mouse color"],
+        "c": 0
+    },
+    {
+        "q": "60. What is a good practice when working with important data?",
+        "o": ["Keep a backup copy", "Share passwords with everyone", "Delete the original immediately", "Never save the file"],
+        "c": 0
+    }
+];
+
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 2.5).toFixed(2);
+    return { raw, weighted };
+}
+
+
+// Spreadsheet Program gradebook connection — Quiz 1
+const SPREADSHEET_QUIZ_NUMBER = 1;
+const SPREADSHEET_QUIZ_STORAGE_KEY = 'cpvc_spreadsheet_program_sec5_quiz_scores';
+const SPREADSHEET_ALLOWED_STUDENT_IDS = new Set(["69219100147", "69219100148", "69219100149", "69219100150", "69219100151", "69219100152", "69219100154", "69219100155", "69219100156", "69219100158", "69219100159", "69219100160", "69219100162", "69219100163", "69219100167", "69219100168", "69219100169", "69219100171"]);
+
+function saveSpreadsheetQuizAttempt(rawScore, weightedScore) {
+    const studentId = document.getElementById('studentId').value.trim();
+    if (!SPREADSHEET_ALLOWED_STUDENT_IDS.has(studentId)) {
+        alert('Please enter a valid Student ID from the Spreadsheet Program class roster.');
+        return false;
+    }
+    let records = {};
+    try { records = JSON.parse(localStorage.getItem(SPREADSHEET_QUIZ_STORAGE_KEY) || '{}') || {}; }
+    catch (error) { records = {}; }
+    const studentRecord = records[studentId] || {};
+    const quizKey = 'quiz' + SPREADSHEET_QUIZ_NUMBER;
+    const previous = studentRecord[quizKey] || {};
+    studentRecord[quizKey] = {
+        raw: Number(rawScore),
+        weighted: Number(Number(weightedScore).toFixed(2)),
+        attempts: (Number(previous.attempts) || 0) + 1,
+        submittedAt: new Date().toISOString()
+    };
+    records[studentId] = studentRecord;
+    localStorage.setItem(SPREADSHEET_QUIZ_STORAGE_KEY, JSON.stringify(records));
+    return true;
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+    const studentIdField = document.getElementById('studentId');
+    if (!studentIdField || !SPREADSHEET_ALLOWED_STUDENT_IDS.has(studentIdField.value.trim())) {
+        alert('Enter your valid Spreadsheet Program Student ID before submitting Quiz 1.');
+        if (studentIdField) studentIdField.focus();
+        return;
+    }
+    const { raw, weighted } = calculateScore();
+    if (!saveSpreadsheetQuizAttempt(raw, weighted)) return;
+    examSubmitted = true;
+    
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">QUIZ SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the quiz.</p>
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            2.5% Weighted Score: <span style="color:var(--accent);">${weighted} / 2.5</span>
+        </div>
+    `;
+    
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 3600;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>

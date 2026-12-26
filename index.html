@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spreadsheet Program (21910-2005) — Assessment Portal</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --card-hover: rgba(30, 41, 59, 0.95);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --border-color: rgba(56, 189, 248, 0.25);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --purple: #a78bfa;
+  --rose: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 36px 20px 28px;
+  background: rgba(9, 13, 22, 0.88);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.header img {
+  height: 92px;
+  width: auto;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.header h2 {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.header h3 {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.course-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.badge {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 92%;
+  max-width: 1180px;
+  margin: 34px auto;
+  flex: 1;
+}
+
+/* INFO BANNER */
+.info-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px 26px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.info-item label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.info-item span {
+  font-size: 14.5px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* SECTION HEADINGS */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.section-title h2 {
+  font-size: 20px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title .weight-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* CARD GRID */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card-grid.exams-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: var(--card-hover);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px var(--accent-glow);
+}
+
+.card-top {
+  margin-bottom: 18px;
+}
+
+.card-level {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.level-basic { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+.level-inter { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+.level-adv   { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.35); }
+.level-pro   { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+.level-mid   { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+.level-final { background: rgba(56, 189, 248, 0.22); color: #e0f2fe; border: 1px solid var(--accent); }
+
+.card h3 {
+  font-size: 19px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.meta-pill {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.card-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #090d16;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin-top: 16px;
+}
+
+.card-btn:hover {
+  background: #7dd3fc;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.card-btn.exam-btn {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+/* FOOTER */
+footer {
+  background: rgba(9, 13, 22, 0.95);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 22px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  margin-top: 40px;
+}
+
+footer strong {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 22px; }
+  .section-title { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+  <h1>SPREADSHEET PROGRAM</h1>
+  <h2>Chumphon Vocational College</h2>
+  <h3>Information Technology Department · Digital Business (MEP)</h3>
+  <div class="course-badges">
+    <span class="badge">Course Code: 21910-2005</span>
+    <span class="badge">Group Code: 692191005</span>
+    <span class="badge">Section: Voc. 1/5</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- COURSE DETAILS -->
+  <section class="info-panel">
+    <div class="info-item">
+      <label>Instructor</label>
+      <span>Mr. Jose Cer Gapay Bundalian</span>
+    </div>
+    <div class="info-item">
+      <label>Schedule</label>
+      <span>Tue 11:00–12:00 &amp; Wed 13:00–15:00</span>
+    </div>
+    <div class="info-item">
+      <label>Room</label>
+      <span>Room 1021</span>
+    </div>
+    <div class="info-item">
+      <label>Total Assessments</label>
+      <span>4 Quizzes &amp; 2 Major Exams</span>
+    </div>
+  </section>
+
+  <!-- QUIZZES SECTION -->
+  <div class="section-title">
+    <h2>📝 Quizzes</h2>
+    <span class="weight-tag">Total Weight: 10% (2.5 pts each)</span>
+  </div>
+
+  <div class="card-grid">
+    <!-- Quiz 1 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-level level-basic">Basic Level</span>
+        <h3>Quiz 1: Spreadsheet Basics</h3>
+        <p>Covers cells, rows, columns, worksheets, simple formulas, formatting, charts, sorting, and saving.</p>
+        <div class="card-meta">
+          <span class="meta-pill">60 Questions</span>
+          <span class="meta-pill">60 Mins</span>
+          <span class="meta-pill">2.5 / 2.5 pts</span>
+        </div>
+      </div>
+      <a href="spreadsheet_program_quiz_1_connected.html" class="card-btn">Open Quiz 1 →</a>
+    </div>
+
+    <!-- Quiz 2 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-level level-inter">Intermediate Level</span>
+        <h3>Quiz 2: Formulas &amp; Analysis</h3>
+        <p>Covers cell references, conditional functions, text cleaning, tables, PivotTables, and data validation.</p>
+        <div class="card-meta">
+          <span class="meta-pill">60 Questions</span>
+          <span class="meta-pill">60 Mins</span>
+          <span class="meta-pill">2.5 / 2.5 pts</span>
+        </div>
+      </div>
+      <a href="spreadsheet_program_quiz_2_connected.html" class="card-btn">Open Quiz 2 →</a>
+    </div>
+
+    <!-- Quiz 3 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-level level-adv">Advanced Level</span>
+        <h3>Quiz 3: Advanced Modeling</h3>
+        <p>Covers dynamic arrays, XLOOKUP, What-If tools, Power Query, VBA macros, auditing, and dashboards.</p>
+        <div class="card-meta">
+          <span class="meta-pill">60 Questions</span>
+          <span class="meta-pill">60 Mins</span>
+          <span class="meta-pill">2.5 / 2.5 pts</span>
+        </div>
+      </div>
+      <a href="spreadsheet_program_quiz_3_connected.html" class="card-btn">Open Quiz 3 →</a>
+    </div>
+
+    <!-- Quiz 4 -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-level level-pro">Professional Level</span>
+        <h3>Quiz 4: Professional Assessment</h3>
+        <p>Comprehensive workplace assessment covering workbook management, formulas, lookups, and reporting.</p>
+        <div class="card-meta">
+          <span class="meta-pill">60 Questions</span>
+          <span class="meta-pill">60 Mins</span>
+          <span class="meta-pill">2.5 / 2.5 pts</span>
+        </div>
+      </div>
+      <a href="spreadsheet_program_quiz_4_connected.html" class="card-btn">Open Quiz 4 →</a>
+    </div>
+  </div>
+
+  <!-- MAJOR EXAMS SECTION -->
+  <div class="section-title">
+    <h2>🎓 Major Examinations</h2>
+    <span class="weight-tag">Total Weight: 50%</span>
+  </div>
+
+  <div class="card-grid exams-grid">
+    <!-- Midterm -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-level level-mid">Midterm Exam</span>
+        <h3>Midterm Examination</h3>
+        <p>Official 60-item midterm exam covering fundamentals, formulas, functions, Google Sheets, charts, and VBA.</p>
+        <div class="card-meta">
+          <span class="meta-pill">60 Questions</span>
+          <span class="meta-pill">60 Mins</span>
+          <span class="meta-pill">20% Weighted</span>
+        </div>
+      </div>
+      <a href="midterm_spreadsheet_program_connected.html" class="card-btn exam-btn">Open Midterm Exam →</a>
+    </div>
+
+    <!-- Final -->
+    <div class="card">
+      <div class="card-top">
+        <span class="card-level level-final">Final Exam</span>
+        <h3>Final Examination</h3>
+        <p>Official 60-item final exam covering comprehensive spreadsheet modeling, error control, automation, and security.</p>
+        <div class="card-meta">
+          <span class="meta-pill">60 Questions</span>
+          <span class="meta-pill">90 Mins</span>
+          <span class="meta-pill">30% Weighted</span>
+        </div>
+      </div>
+      <a href="final_exam_spreadsheet_program_connected.html" class="card-btn exam-btn">Open Final Exam →</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — Information Technology Department &mdash; All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
